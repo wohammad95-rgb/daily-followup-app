@@ -1,3 +1,4 @@
+
 name: Build Daily Ledger APK
 
 on:
@@ -9,7 +10,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Setup Java
         uses: actions/setup-java@v4
@@ -17,21 +19,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: |
-          unzip -q *.zip
-          
+        run: unzip -q *.zip
+
       - name: Build APK
         run: gradle -p android_project assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: daily-ledger-apk
           path: android_project/app/build/outputs/apk/debug/app-debug.apk
-          
